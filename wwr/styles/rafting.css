@@ -5,7 +5,11 @@
   --link: #1b3262;
 }
 
-* { box-sizing: border-box; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+*::before, *::after { box-sizing: border-box; }
+
+p { margin-bottom: 1rem; }
 
 body {
   margin: 0 auto;
@@ -89,33 +93,6 @@ h2 {
   line-height: 1.3;
 }
 
-.hero-text {
-  position: absolute;
-  left: 30px;
-  right: 30px;
-  bottom: 45px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1rem;
-  background-color: var(--navy-overlay);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-}
-
-.hero-text p {
-  margin: 0;
-  font-size: 1.15rem;
-  line-height: 1.35;
-}
-
-.hero-text img {
-  flex: 0 0 150px;
-  width: 150px;
-  border: 2px solid #fff;
-}
-
 /* ---------- History ---------- */
 .history, .adventures { margin-top: 2rem; }
 
@@ -125,23 +102,8 @@ h2 {
 }
 
 /* ---------- Adventures: five figures across ---------- */
-.gallery {
-  display: flex;
-  gap: 0.75rem;
-  padding: 1rem 0 0;
-}
 
-.gallery figure {
-  flex: 1;
-  margin: 0;
-  text-align: center;
-}
 
-.gallery img {
-  width: 100%;
-  height: 150px;
-  object-fit: cover;
-}
 
 figcaption {
   margin-top: 0.4rem;
@@ -176,11 +138,6 @@ footer p { margin: 0; }
 
   .hero h1 { top: 20px; font-size: 1.7rem; }
   .hero > img { min-height: 520px; }
-  .hero-text { left: 10px; right: 10px; bottom: 10px; flex-direction: column; }
-  .hero-text p { font-size: 0.95rem; }
-
-  .gallery { flex-wrap: wrap; }
-  .gallery figure { flex: 1 1 45%; }
 
   footer { flex-direction: column; gap: 0.75rem; }
 }
@@ -266,3 +223,36 @@ tbody tr:nth-child(even) { background-color: #eef1f8; }
 }
 
 .contact-grid img { width: 100%; max-width: 300px; height: auto; border-radius: 4px; margin-bottom: 1rem; }
+
+fieldset { margin: 0.75rem 0 0; padding: 0.5rem 0.75rem 0.75rem; border: 1px solid #777; border-radius: 4px; }
+legend { font-weight: 700; padding: 0 0.25rem; }
+.choice { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; font-weight: 400; }
+input[type="radio"], input[type="checkbox"] { width: auto; margin: 0; }
+
+/* ---------- Hero overlay (about page) ---------- */
+.hero article {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  bottom: 45px;
+  display: flow-root;
+  padding: 1rem;
+  background-color: var(--navy-overlay);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.hero article p { margin: 0; font-size: 1.15rem; line-height: 1.35; }
+.hero article img { float: right; width: 150px; margin-left: 1.5rem; border: 2px solid #fff; }
+
+/* ---------- Adventures: figures sit directly in the section ---------- */
+.adventures { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.adventures h2 { flex: 0 0 100%; }
+.adventures figure { flex: 1 1 0; min-width: 0; margin-top: 0.25rem; text-align: center; }
+.adventures figure img { width: 100%; height: 150px; object-fit: cover; }
+
+@media (max-width: 760px) {
+  .hero article { left: 10px; right: 10px; bottom: 10px; }
+  .hero article p { font-size: 0.95rem; }
+  .hero article img { width: 100px; margin-left: 1rem; }
+  .adventures figure { flex: 1 1 45%; }
+}

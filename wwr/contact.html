@@ -36,16 +36,15 @@
           <input type="text" id="c-name" name="name" required>
           <label for="c-email">Email</label>
           <input type="email" id="c-email" name="email" required>
-          <label for="c-trip">Trip</label>
-          <select id="c-trip" name="trip">
-            <option>Family Float</option>
-            <option>Half Day Adventure</option>
-            <option>Big Mallard Run</option>
-            <option>Full Day Adventure</option>
-            <option>Los Dientes del Diablo</option>
-          </select>
+          <fieldset>
+            <legend>Trip you are interested in</legend>
+            <label class="choice" for="trip-family"><input type="radio" id="trip-family" name="trip" value="family-float" required> Family Float</label>
+            <label class="choice" for="trip-half"><input type="radio" id="trip-half" name="trip" value="half-day"> Half Day Adventure</label>
+            <label class="choice" for="trip-full"><input type="radio" id="trip-full" name="trip" value="full-day"> Full Day Adventure</label>
+          </fieldset>
           <label for="c-msg">Message</label>
           <textarea id="c-msg" name="message" rows="5" required></textarea>
+          <label class="choice" for="c-news"><input type="checkbox" id="c-news" name="newsletter" value="yes"> Send me river news and trip openings</label>
           <button type="submit">Send Message</button>
         </form>
       </div>
