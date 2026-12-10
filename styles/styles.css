@@ -1,3 +1,10 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
 :root {
     --main-background-color: darkblue;
     --main-border: 1px solid black;
@@ -27,6 +34,7 @@ main img {
     border: var(--main-border);
     padding: 2px;
     box-shadow: 0 0 30ppx gray;
+    float: right;
 
 }
 
@@ -40,26 +48,48 @@ main {
 }
 
 aside {
-    width: var(--main-width);
-    height: var(--main-height);
-    margin: 0 auto;
-    border: 1 solid rgb(0 0 0 / 0.2);
-    padding: 1rem;
-    background-color: grey;
-    color: white;
+    width: 600px;
     text-align: var(--main-text-align);
-}
+    }
 
 aside img {
     width: var(--main-width);
     height: var(--main-height);
-    border: var(--main-border);
-    padding: 2px;
     box-shadow: 0 0 30ppx gray;
+   
+
 }
 
 footer {
     margin-top: 15px;
     border-top: var(--main-border);
     text-align: var(--main-text-align);
+}
+
+a {
+    display: block;
+    color: black;
+    padding: 5px;
+}
+
+/* Class Selectors */
+.box {
+    margin: 1rem;
+    padding: 1rem;
+    border: var(--main-border);
+    color: Grey 0.6;
+    height: auto;
+    border: 1 solid rgb(0 0 0 / 0.2);
+    padding: 1rem;
+
+}
+
+h2 {
+    clear: both;
+}
+
+aside h2 {
+    position: absolute;
+    top: 500px;
+
 }
