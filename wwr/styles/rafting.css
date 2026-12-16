@@ -212,7 +212,7 @@ tbody tr:nth-child(even) { background-color: #eef1f8; }
 
 /* ---------- Contact ---------- */
 .contact h1 { text-align: center; color: var(--navy); }
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem; align-items: start; }
 .contact-grid h2 { text-align: left; }
 .contact-grid p { line-height: 1.5; }
 
